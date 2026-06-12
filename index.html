@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI原生研发平台 - 用户手册</title>
+<style>
+:root {
+  --primary: #b22830;
+  --primary-dark: #8b1a22;
+  --primary-light: #d4464f;
+  --bg-dark: #1e1e1e;
+  --bg-sidebar: #252526;
+  --bg-panel: #2d2d30;
+  --bg-main: #f0f2f5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555;
+  --text-light: #888;
+  --text-white: #e0e0e0;
+  --border: #e0e0e0;
+  --border-dark: #3e3e42;
+  --card-bg: #fff;
+  --accent-green: #4caf50;
+  --accent-orange: #ff9800;
+  --accent-blue: #1976d2;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+  --transition: 0.2s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: #e8eaed;
+  color: var(--text-primary);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== APP CONTAINER ===== */
+.app-container {
+  display: flex;
+  flex: 1;
+}
+
+/* ===== LEFT SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: var(--bg-sidebar);
+  color: var(--text-white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-dark);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.sidebar-section {
+  padding: 8px 0;
+}
+
+.sidebar-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #888;
+  padding: 8px 20px 4px;
+  letter-spacing: 1px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 20px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #ccc;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+
+.sidebar-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.sidebar-item.active {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-left-color: var(--primary-light);
+}
+
+.sidebar-item .badge {
+  margin-left: auto;
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.sidebar-item.sub-item {
+  padding-left: 40px;
+  font-size: 12px;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  background: var(--bg-main);
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  background: linear-gradient(135deg, #b22830 0%, #8b1a22 50%, #5c1016 100%);
+  color: #fff;
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 400px; height: 400px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+
+.welcome-banner h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-banner .subtitle {
+  font-size: 14px;
+  opacity: 0.85;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-banner .platform-desc {
+  margin-top: 14px;
+  font-size: 13px;
+  opacity: 0.75;
+  max-width: 800px;
+  position: relative;
+  z-index: 1;
+  line-height: 1.8;
+}
+
+/* Content Wrapper */
+.content-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+/* TOC Card */
+.toc-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.toc-card h2 {
+  font-size: 18px;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.toc-grid a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.toc-grid a:hover {
+  background: #fdf2f2;
+  border-color: #f5c6cb;
+  color: var(--primary);
+}
+
+/* Section Cards */
+.section-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section-card h2 {
+  font-size: 20px;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-card h2 .num {
+  background: var(--primary);
+  color: #fff;
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-card h3 {
+  font-size: 16px;
+  color: #333;
+  margin: 20px 0 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--primary-light);
+}
+
+.section-card h4 {
+  font-size: 14px;
+  color: #555;
+  margin: 14px 0 8px;
+}
+
+.section-card p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* Platform URL */
+.platform-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fdf2f2;
+  border: 1px solid #f5c6cb;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 14px;
+  color: var(--primary-dark);
+  margin: 8px 0;
+}
+
+.platform-url .link-icon {
+  font-size: 16px;
+}
+
+/* Feature Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.feature-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  box-shadow: var(--shadow);
+  border-color: #f5c6cb;
+}
+
+.feature-card .fc-header {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.feature-card .fc-count {
+  font-size: 11px;
+  background: var(--primary);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.feature-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.feature-card li {
+  font-size: 12px;
+  color: #666;
+  padding: 3px 0;
+  padding-left: 14px;
+  position: relative;
+}
+
+.feature-card li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px;
+  width: 6px; height: 6px;
+  background: var(--primary-light);
+  border-radius: 50%;
+}
+
+/* Info boxes */
+.info-box {
+  background: #fdf2f2;
+  border-left: 4px solid var(--primary);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.info-box.blue {
+  background: #e8f0fe;
+  border-left-color: var(--accent-blue);
+}
+
+.info-box.green {
+  background: #e8f5e9;
+  border-left-color: var(--accent-green);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table th {
+  background: #fafafa;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid #e8e8e8;
+  color: #555;
+  white-space: nowrap;
+}
+
+table td {
+  padding: 10px 14px;
+  border: 1px solid #e8e8e8;
+  color: #444;
+}
+
+table tr:hover td {
+  background: #fdfafa;
+}
+
+/* Skill tags */
+.skill-tag {
+  display: inline-block;
+  background: #fdf2f2;
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  margin: 2px 4px 2px 0;
+  border: 1px solid #f5c6cb;
+}
+
+/* Steps */
+.step-list {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+
+.step-list li {
+  counter-increment: step;
+  padding: 8px 0 8px 36px;
+  position: relative;
+  font-size: 14px;
+}
+
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 6px;
+  width: 24px; height: 24px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* FAQ */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.faq-question {
+  padding: 14px 18px;
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.faq-question:hover {
+  background: #fdf2f2;
+}
+
+.faq-question .q-icon {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.faq-answer {
+  padding: 14px 18px 14px 44px;
+  font-size: 13px;
+  color: #555;
+  border-top: 1px solid var(--border);
+  display: none;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* UI Mockup Section */
+.ui-mockup {
+  background: var(--bg-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin: 16px 0;
+  color: #ccc;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.ui-mockup .mockup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #444;
+  margin-bottom: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ui-mockup .mockup-layout {
+  display: flex;
+  gap: 12px;
+}
+
+.ui-mockup .mockup-sidebar {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.ui-mockup .mockup-main {
+  flex: 1;
+}
+
+.ui-mockup .mockup-ai {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.ui-mockup .mockup-block {
+  background: #333;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+}
+
+/* Code block */
+.code-block {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+/* Doc title */
+.doc-title-wrap {
+  text-align: center;
+  padding: 48px 0 32px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 24px;
+}
+
+.doc-title-main {
+  font-size: 34px;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.doc-title-sub {
+  font-size: 18px;
+  color: #888;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Doc images */
+.doc-image {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.doc-image img {
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  border: 1px solid #e8e8e8;
+}
+
+/* List items */
+.list-item {
+  padding-left: 8px;
+}
+
+/* Skill line */
+.skill-line {
+  font-size: 14px;
+  color: #333;
+  background: #fdf8f8;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border-left: 3px solid #f5c6cb;
+  margin: 4px 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content-wrapper { padding: 16px; }
+  .welcome-banner { padding: 24px 20px; }
+  .section-card { padding: 20px; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+
+/* Print */
+@media print {
+  .sidebar { display: none; }
+  .main-content { overflow: visible; }
+  .section-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== APP CONTAINER ===== -->
+<div class="app-container">
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-nav">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">导航</div>
+        <a href="#平台介绍" class="sidebar-item active">📖 平台介绍</a>
+        <a href="#平台功能总览" class="sidebar-item">📊 功能总览</a>
+        <a href="#功能模块详解" class="sidebar-item">📋 模块详解</a>
+        <a href="#sec_项目管理" class="sidebar-item sub-item">📁 项目管理</a>
+        <a href="#sec_文件管理" class="sidebar-item sub-item">📄 文件管理</a>
+        <a href="#sec_AI助手" class="sidebar-item sub-item">🤖 AI助手</a>
+        <a href="#sec_智能体自动化生成" class="sidebar-item sub-item">🔧 智能体自动化生成</a>
+        <a href="#sec_用户画像管理" class="sidebar-item sub-item">👤 用户画像</a>
+        <a href="#sec_通知管理" class="sidebar-item sub-item">🔔 通知管理</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">其他</div>
+        <a href="#常见问题" class="sidebar-item">❓ 常见问题</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <div class="content-wrapper">
+<div class="doc-title-wrap"><h1 class="doc-title-main">AI原生研发平台</h1>
+<p class="doc-title-sub">用户手册</p></div>
+<section class="section-card" id="平台介绍">
+<h2><span class="num">§</span>平台介绍</h2>
+<h3>1.1平台概述</h3>
+<p>AI原生研发平台面向全行用户开放，提供Web前端门户与集成开发环境（IDE）双入口，以管理中枢、智能体中心、AI编程助手为三大核心能力，依托“6D”方法论覆盖需求、设计、开发、测试、运维、安全全流程，构建统一、安全、可管控的AI研发底座，以“人人都是开发者”为愿景，面向技术与非技术人员提供全流程AI赋能，助力软件工程向智能研发模式转型。</p>
+<h3>1.2平台地址</h3>
+<p>用户环境地址：http://103.164.241.25:35860/aise/</p>
+</section>
+<section class="section-card" id="平台功能总览">
+<h2><span class="num">§</span>平台功能总览</h2>
+<p>AI 原生研发平台在“775566”战略与“6D+30‘2’”框架指导下，围绕需求、设计、开发、测试、部署运维、信息安全六大研发环节，构建 36 项核心功能，实现研发全流程智能赋能，为全行提供统一、安全、可管控的智能研发底座。平台核心功能对应专属 Skill。用户在对话框中引用相应 Skill 并输入任务指令，AI 即可识别业务意图，调用对应能力完成处理，实现高效人机协同。</p>
+<div class="doc-image"><img src="docx_images/image1.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>平台提供沙箱环境，对所有AI bash操作统一进行沙箱隔离，从而做到用户环境级隔离和独立运行。</p>
+<p>平台主界面分为三大固定功能区域，所有功能操作均可通过对应区域快速完成：</p>
+<p>左侧功能导航区：用于切换功能模块、管理项目与文件。</p>
+<p>中间视图区：用于文件与代码的预览、编辑。</p>
+<p>右侧AI助手区：用于发起对话、选择智能体/模型/技能，执行智能研发辅助。</p>
+<p>标准操作流程：登录系统→选择目标流程环节→创建项目→上传代码（可选步骤）→上传文档（可选步骤）→维护技能（可选步骤）→开始AI对话 → 进行优化完善。</p>
+<p>除此以外，平台主界面右上角还设有通知管理、控制台、用户管理三大二级页面入口，可分别进入/展开系统通知列表、控制台落地页、个人账号管理页面。</p>
+<div class="doc-image"><img src="docx_images/image2.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+</section>
+<section class="section-card" id="功能模块详解">
+<h2><span class="num">§</span>功能模块详解</h2>
+<h3 id="sec_项目管理">3.1项目管理</h3>
+<p>项目是平台组织工作的基本单位，所有对话、文件、代码均归属指定项目。可通过顶部导航栏【项目下拉菜单】→选择目标项目。</p>
+<p class="list-item">1.创建项目</p>
+<p>点击【创建新项目】按钮，填写项目信息：</p>
+<p>项目名称：自定义有意义的项目名称</p>
+<p>项目描述：简要说明项目用途（可选）</p>
+<p>基础镜像：选择代码执行环境（如Python）</p>
+<div class="doc-image"><img src="docx_images/image3.png" alt="2.维护项目" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="list-item">2.维护项目</p>
+<p>支持更新项目名称、描述、基础镜像信息；可删除不再使用的项目。</p>
+<div class="doc-image"><img src="docx_images/image4.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h3 id="sec_文件管理">3.2文件管理</h3>
+<p>平台提供代码区、文档区两类文件存储区域，满足不同场景需求。</p>
+<h4>3.2.1代码区—工作目录</h4>
+<p>代码区是平台专属的代码存储区域，代码拉取后用于存放源代码、配置文件等项目资源。AI 执行代码、读取文件或进行代码拉取时，默认以本目录作为操作路径。</p>
+<p class="list-item">1.支持文件类型</p>
+<p class="list-item">（1）代码文件：.py、.js、.java、.go等；</p>
+<p class="list-item">（2）配置文件：.json、.yaml、.xml、.env等；</p>
+<p class="list-item">（3）压缩包：.zip、.tar.gz（支持上传后自动解压）。</p>
+<p class="list-item">2.代码获取方式</p>
+<p>平台提供手动上传与Git同步拉取两种代码获取方式，满足不同场景使用需求：</p>
+<p>手动上传代码</p>
+<p>点击【上传代码】→选择对应文件类型→提交完成上传。</p>
+<p>Git助手拉取</p>
+<p class="skill-line">在AI助手对话框选取【Git Assistant】 SKILL，输入【拉取代码】，随后提供【仓库地址、用户名、密码、邮箱】，我行的代码仓库为配置管理系统，随即代码获取成功，存放在工作目录里。</p>
+<p>流程图如下所示：</p>
+<p class="skill-line">1、选取Git Assistant SKILL，输入拉取代码</p>
+<p class="list-item">2、根据提示输入代码仓库地址、用户名、密码及邮箱。</p>
+<p>即可获取成功，存放在目录code文件夹。</p>
+<div class="doc-image"><img src="docx_images/image5.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>获取的代码将存入当前工作区，可直接查看、编辑与运行。</p>
+<p class="list-item">3.代码文件操作</p>
+<p>获取的代码将存入当前工作区，可直接查看、编辑、引用与运行等操作：</p>
+<p class="list-item">（1）左键单击文件即可在视图区查看；</p>
+<p class="list-item">（2）右键单击文件可将文件引用到会话、下载文件、删除文件；</p>
+<p class="list-item">（3）右键单击文件夹可将文件夹引用到会话、在该文件夹下上传文件/文件夹/压缩包、下载文件夹、删除文件夹；</p>
+<p class="list-item">（4）支持在视图区对已打开的文件进行修改，修改后需手动保存；</p>
+<p class="list-item">（5）支持在视图区对已打开的文件进行以行为单位的选中操作，选中后可对选中内容引用到会话；</p>
+<p class="list-item">（6）可将文件、文件夹直接拖拽到会话输入框中实现引用；</p>
+<div class="doc-image"><img src="docx_images/image6.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h4>3.2.2文档区—文档解析</h4>
+<p>文档区为平台专属文档存储区域，用于存放需求文档、设计方案、参考资料等文件，AI可自动解析并读取文件内容用于智能辅助。</p>
+<p class="list-item">1.支持文件格式</p>
+<p class="list-item">（1）PDF文档（.pdf）；</p>
+<p class="list-item">（2）Word文档（.doc、.docx）；</p>
+<p class="list-item">（3）Excel文档（.xls、.xlsx、.xlsm）；</p>
+<p class="list-item">（4）PPT文档（.ppt、.pptx）；</p>
+<p class="list-item">（5）图片文件（.jpg、.jpeg、.png、.gif、.bmp、.webp、.emf、.wmf）；</p>
+<p class="list-item">（6）其他文本文件（.md、.txt 等）。</p>
+<p class="list-item">2.智能解析能力</p>
+<p>平台支持对上传文档进行智能解析，解析后内容可直接被AI调用。</p>
+<p class="list-item">（1）自动将文件转换为Markdown文本；</p>
+<p class="list-item">（2）支持图片OCR文字识别；</p>
+<p class="list-item">（3）智能解析图表、流程图与表格；</p>
+<p class="list-item">（4）解析结果可直接用于AI对话与任务执行。</p>
+<p class="list-item">3.文档上传方式</p>
+<p>点击【上传文档】→选择目标文件→提交完成上传。</p>
+<div class="doc-image"><img src="docx_images/image7.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="list-item">4.文档操作</p>
+<p>获取的文档解析后将存入当前工作区，可直接查看、引用等操作：</p>
+<p class="list-item">（1）左键单击文件/点击预览原文件按钮即可在视图区查看；</p>
+<p class="list-item">（2）右键单击文件可将文件引用到会话、预览原文件、下载原文件、查看解析结果、下载解析结果、删除文件；</p>
+<p class="list-item">（3）可将文件直接拖拽到会话输入框中实现引用；</p>
+<div class="doc-image"><img src="docx_images/image8.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h3>3.3文件变更</h3>
+<p>平台提供历史变更记录能力，实现所有AI对文件修改的可视化溯源。</p>
+<div class="doc-image"><img src="docx_images/image9.png" alt="采用颜色+变更量的形式表现变更。文件后绿色数字为本次新增行数，绿色数字为本次删除行数。点击变更记录可在视图区查看文件，底色为红色区域为删除内容，底色为绿色区域为" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>采用颜色+变更量的形式表现变更。文件后绿色数字为本次新增行数，绿色数字为本次删除行数。点击变更记录可在视图区查看文件，底色为红色区域为删除内容，底色为绿色区域为新增内容。</p>
+<h4>3.3.1本轮变更</h4>
+<p>记录当前项目最近一轮次对话产生的文件变更。</p>
+<h4>3.3.2会话变更</h4>
+<p>记录当前项目所有对话产生的文件变更。</p>
+<h4>3.3.3待确认</h4>
+<p>记录当前项目所有会话产生的未入库的文件变更，可在此模块对所有待确认的变更项集中审阅。点击变更记录后对应的【✓】可执行确认变更，点击变更记录后对应的【×】可执行取消变更，也可通过顶部【✓】或【×】对所有待确认项统一审阅。</p>
+<h3>3.4会话历史</h3>
+<p>平台提供历史会话记录能力，可对本项目下所有会话历史进行管理。</p>
+<div class="doc-image"><img src="docx_images/image10.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h3 id="sec_AI助手">3.5AI助手</h3>
+<p>AI助手是平台核心功能，通过自然语言对话提供研发全流程智能辅助，支持配置智能体、模型与技能，高效完成研发任务。</p>
+<div class="doc-image"><img src="docx_images/image11.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h4>3.5.1操作步骤</h4>
+<p>项目内点击【+新对话】→进入对话页 →输入问题/指令 →可选配置（智能体类型/经验调用/技能，引用代码文件/文档）→发送</p>
+<h4>3.5.2使用说明</h4>
+<p class="list-item">（1）未手动选择技能/文档时，系统自动智能匹配相关内容；</p>
+<p class="list-item">（2）对话页可实时查看终端输出，判断结果是否满足需求；</p>
+<p class="list-item">（3）长时间运行命令可点击【中止】，系统自动记录执行历史；</p>
+<p class="list-item">（4）生成文件自动存入工作目录，支持查看、编辑、复制、下载。</p>
+<h4>3.5.3智能体类型</h4>
+<p>平台提供5类智能体供用户选择：</p>
+<p class="list-item">（1）build（默认智能体）：根据权限配置执行文件读写、命令运行等工具操作。</p>
+<p class="list-item">（2）plan（计划模式智能体）：仅分析和规划，禁止所有编辑工具。专注于拆解需求、设计技术方案、评估任务依赖和风险，输出可执行的行动计划，供其他智能体参考与执行。</p>
+<p class="list-item">（3）general（通用智能体）：适用于研究复杂问题和执行多步骤任务，支持并行处理。</p>
+<p class="list-item">（4）DemandExplore（需求探索智能体）：通过对话与自然语言查询，帮助用户深入理解业务需求。</p>
+<p class="list-item">（5）explore（代码库探索智能体）：用于快速查找文件和搜索代码关键词。</p>
+<h4>3.5.4经验设置</h4>
+<p>平台每日会定时自动对用户超过 5 轮的对话进行经验总结。这些经验可供 AI 根据具体场景自动调用。在对话过程中，用户可通过以下三种方式设置经验使用策略：</p>
+<p>跟随用户默认设置：控制台 →经验管理 →设置，若打开【自动引用经验】则等同于【强制开启】，若关闭【自动引用经验】则等同于【强制关闭】。</p>
+<p>强制开启：会话时自动检索并应用相关经验。</p>
+<p>强制关闭：会话时不会检索与应用相关经验。</p>
+<h4>3.5.5技能调用方式</h4>
+<p>技能为平台专业化任务能力包，支持两种调用方式。</p>
+<p class="list-item">（1）自动调用：AI根据场景自动匹配并使用适配技能；</p>
+<p class="list-item">（2）手动调用：发起对话前勾选指定技能强制执行。</p>
+<h4>3.5.6技能类型</h4>
+<p class="list-item">1.需求环节功能</p>
+<p>需求环节围绕需求生成、审核、挖掘、检索、查重、资产管理和一句话需求七项功能，提供从需求提出、内容完善、质量校验到需求沉淀复用的智能化支撑。用户可在平台对话框中引用对应 Skill，输入任务指令或上传相关材料，由 AI 自动完成分析、生成或审核，并输出结构化结果。</p>
+<p class="list-item">（1）需求生成</p>
+<p>对应Skill：</p>
+<p class="skill-line">huaxia-requirement-generator生成 CR应用开发类新业务需求requirement-generator1生成AI需求预受理单ai-proposal-generator生成AI需求技术方案</p>
+<p>功能说明：根据用户输入的业务背景、建设目标或初步想法，自动生成规范化需求内容</p>
+<p>示例：生成AI需求技术方案</p>
+<div class="doc-image"><img src="docx_images/image12.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<div class="doc-image"><img src="docx_images/image13.png" alt="在【位置1】选择 ai-proposal-generator Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择该 Sk" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">在【位置1】选择 ai-proposal-generator Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择该 Skill。</p>
+<div class="doc-image"><img src="docx_images/image14.png" alt="如需参考相关资料，可在左侧目录栏上传文档；上传完成后，在对话框中通过@文档进行引用。如无需上传资料，可在选择 Skill 后，直接在对话框输入提示词，例如：“生" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>如需参考相关资料，可在左侧目录栏上传文档；上传完成后，在对话框中通过@文档进行引用。如无需上传资料，可在选择 Skill 后，直接在对话框输入提示词，例如：“生成舆情监管相关技术方案”。</p>
+<p>根据人机交互结果，模型将自动生成技术方案。用户可结合实际情况，对方案内容进行补充和完善。</p>
+<p class="list-item">（2）需求审核</p>
+<p>对应Skill：</p>
+<p class="skill-line">ai-requirement-reviewer3    评审预受理单</p>
+<p class="skill-line">ai-proposal-reviewer-simple  评审技术方案</p>
+<p>功能说明：用于对预受理单、技术方案等材料进行智能审核，检查内容是否完整、表述是否清晰、逻辑是否合理。</p>
+<p>示例：评审预受理单</p>
+<div class="doc-image"><img src="docx_images/image15.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">首先上传预受理单，若文档为 Markdown（.md）格式，请在工作目录处上传；若为 Word（.doc/.docx）格式，请在文档解析处上传。上传完成后，在【位置 1】 选择 ai-requirement-reviewer3 Skill，并在对话框中 @该文件，输入审核要求。</p>
+<div class="doc-image"><img src="docx_images/image16.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>大模型生成评审结论后，用户可在工作目录区查看评审报告，并支持下载、导出为 Word 或删除等操作。</p>
+<p class="list-item">（3）需求挖掘</p>
+<p class="skill-line">对应Skill：bank-ai-requirement-screening</p>
+<p>功能说明：筛选银行业务需求文档中可转化为 AI 需求的候选功能点。</p>
+<p class="list-item">（4）需求检索</p>
+<p class="skill-line">对应Skill：vp-dbselect</p>
+<p>功能说明：用于检索历史需求、相似需求或相关需求资产，帮助用户快速查找可参考内容。</p>
+<p>示例：</p>
+<div class="doc-image"><img src="docx_images/image17.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">该技能需要用Demandexplore智能体，在【位置1】选择Demandexplore智能体，然后在【位置2】选择vp-dbselect Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择该 Skill，并在对话框输入检索要求。</p>
+<div class="doc-image"><img src="docx_images/image18.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>大模型生成检索结果，支持用户操作参考历史需求</p>
+<p class="list-item">（5）需求查重</p>
+<p>对应Skill：</p>
+<p class="skill-line">ai-requirement-reviewer3  评审预受理单</p>
+<p class="skill-line">ai-proposal-reviewer-simple 评审技术方案</p>
+<p>功能说明：在需求评审过程中加入需求查重功能，避免需求相似。</p>
+<div class="doc-image"><img src="docx_images/image19.png" alt="示例：" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>示例：</p>
+<p class="list-item">（6）一句话需求</p>
+<p class="skill-line">对应Skill：huaxia-minirequirement-doc</p>
+<p>功能说明：用于将用户输入的一句话需求，扩展为完整、规范的需求单。</p>
+<div class="doc-image"><img src="docx_images/image20.png" alt="示例：华夏银行手机银行转账增加人脸识别功能" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>示例：华夏银行手机银行转账增加人脸识别功能</p>
+<p class="skill-line">在【位置1】选择huaxia-minirequirement-doc Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择对应 Skill,之后在对话框输入任务。</p>
+<div class="doc-image"><img src="docx_images/image21.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>发送任务后，与AI助手进行多轮人机交互，增加需求细节</p>
+<div class="doc-image"><img src="docx_images/image22.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>根据人机交互结果，模型生成需求申请单。在左侧工作目录位置可查看生成的需求申请单，用户可结合实际情况，对申请单进行补充和完善。</p>
+<p class="list-item">2.设计环节功能</p>
+<p>设计环节围绕架构设计、数据设计、模块设计、接口设计、可靠与安全性设计、增强型用户界面设计、详细设计等功能，提供从方案构思、设计生成到图表绘制的智能化支撑。</p>
+<p class="list-item">（1）架构设计</p>
+<p>对应Skill：</p>
+<p class="skill-line">plantUML 绘制各种架构图、流程图、序列图、类图等</p>
+<p class="skill-line">Using-superpower 助力智能体自主匹配最优能力</p>
+<p class="skill-line">Brainstorming 将创意转化为完整设计与规范</p>
+<p>功能说明：用于根据业务目标、系统背景和建设要求，生成总体架构方案，并可辅助绘制系统架构图、流程图等设计图。</p>
+<p>示例：生成设计方案</p>
+<div class="doc-image"><img src="docx_images/image23.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">在【位置1】选择 Using-superpower 和 Brainstorming Skill，用于生成设计方案。如技能列表中未显示该 Skill，请前往技能市场完成安装；安装后返回当前位置选择该 Skill，并在对话框中填写具体需求。</p>
+<div class="doc-image"><img src="docx_images/image24.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>根据人机交互结果，模型将自动生成设计方案。用户可结合实际情况，对方案内容进行补充和完善。</p>
+<p class="list-item">（2）增强型用户界面设计</p>
+<p class="skill-line">对应Skill：Frontend-design 前端页面设计</p>
+<p>功能说明：用于根据页面功能、用户角色和交互要求，生成前端页面布局、组件设计及交互说明。</p>
+<p>示例：进行前端页面设计</p>
+<div class="doc-image"><img src="docx_images/image25.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">在【位置1】选择Frontend-design Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择该 Skill。</p>
+<p>并在对话框中 @前面生成的设计方案，输入原型设计要求。</p>
+<div class="doc-image"><img src="docx_images/image26.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>原型生成后，可右键选择“浏览器预览”，查看生成的原型效果。</p>
+<div class="doc-image"><img src="docx_images/image27.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>生成结果为原型设计页面，支持点击体验交互效果。</p>
+<p class="list-item">3.开发环节功能</p>
+<p>开发环节围绕代码生成与补全、代码问答响应、代码解释、代码注释、代码翻译等功能，提供从开发任务规划、代码生成、问题分析到代码理解与维护的智能化支撑。</p>
+<p class="list-item">（1）代码生成与补全</p>
+<p class="skill-line">对应Skill:dev-planning</p>
+<p>功能说明:收到开发需求后，先输出结构化的任务列表和实施计划，等待用户批准后才执行代码编写。适用于前端、后端、全栈等各类开发场景，覆盖功能开发、Bug修复、代码重构等任务。</p>
+<p>示例：代码生成</p>
+<div class="doc-image"><img src="docx_images/image28.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>在【位置1】选择 Skill，用于生成代码。如技能列表中未显示该 Skill，请前往技能市场完成安装；安装后返回当前位置选择该 Skill，并在位置2对话框中填写具体需求。</p>
+<div class="doc-image"><img src="docx_images/image29.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>生成后代码文件存放在工作目录区，支持在线预览、下载。</p>
+<p class="list-item">4.测试环节功能</p>
+<p>测试环节围绕需求测试点、测试案例、测试工程化、测试分析、测试</p>
+<p>脚本等功能，提供从测试需求拆解、测试用例设计、测试过程规范化、测试结果分析到测试脚本生成的智能化支撑。</p>
+<p class="list-item">（1）测试脚本</p>
+<p class="skill-line">对应Skill：systematic-debugging</p>
+<p>功能说明：通过系统化的步骤（复现、定位、诊断、修复）找到Bug的根本原因</p>
+<p>示例：测试脚本</p>
+<div class="doc-image"><img src="docx_images/image30.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">首先上传代码文档，然后在【位置1】选择systematic-debugging Skill。如技能列表中未显示该 Skill，可前往技能市场进行安装，安装完成后返回并选择该 Skill。最后在对话框艾特代码文档，并输入要求。</p>
+<div class="doc-image"><img src="docx_images/image31.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p>大模型生成测试报告后，用户可在工作目录区查看该测试报告，并支持下载、导出为 Word 或删除等操作。</p>
+<p class="list-item">5.安全环节功能</p>
+<p>安全环节围绕信息安全需求管理、源代码缺陷分析、深度威胁检测、钓鱼攻击防御、安全问题处置、新兴技术应用安全防护等功能，提供从安全需求识别、风险分析、漏洞发现到威胁防护和问题闭环处置的智能化支撑。</p>
+<p class="list-item">（1）深度威胁检测</p>
+<p>对应Skill：</p>
+<p class="skill-line">semgrep-scan：安全扫描代码</p>
+<p class="skill-line">sast-vuln-split-merge：扫描报告拆分json文件生成md批次漏洞sast-fix-verify：根据拆分批次修复安全漏洞代码及测试，同时生成修复报告</p>
+<p class="skill-line">sast-vuln-split-merge:合并修复报告</p>
+<p>功能说明：进行代码扫描后，系统生成 JSON 格式的扫描报告，之后按批次将其拆分为 Markdown漏洞清单。用户根据该清单，分批次完成安全漏洞的代码修复与测试验证。修复完成后，合并输出完整的修复汇总报告。</p>
+<p>示例：安全扫描代码</p>
+<div class="doc-image"><img src="docx_images/image32.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<p class="skill-line">首先上传代码，上传完成后，在【位置1】选择semgrep-scan Skill，并在对话框2处 @该文件，输入要求。</p>
+<div class="doc-image"><img src="docx_images/image33.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h4 id="sec_技能管理">3.5.7技能管理</h4>
+<p>技能相关功能介绍详见《技能系统详解》文档。</p>
+<h3 id="sec_智能体自动化生成">3.6智能体自动化生成</h3>
+<p>平台基于LangGraph智能体框架，支持通过自然语言快速生成可运行的业务智能体，全程无需编写代码与配置文件，实现用智能体框架自动生成智能体。具体操作步骤如下：</p>
+<p class="list-item">（1）发起创建请求。在AI助手中以自然语言描述智能体的业务目标与使用场景。</p>
+<p class="list-item">（2）关键信息澄清。系统根据场景自动补充必要信息，仅在信息不足时进行追问。</p>
+<p class="list-item">（3）配置自动生成。平台自动生成标准配置，并完成资源注册与本地持久化。</p>
+<p class="list-item">（4）流程编译与加载。框架将配置编译为可执行流程图，自动加载至运行时环境。</p>
+<p class="list-item">（5）智能体就绪使用。生成的智能体直接注册到当前项目，可在AI助手中直接调用执行。</p>
+<h3 id="sec_用户画像管理">3.7用户画像管理</h3>
+<p>用户画像用于记录用户使用习惯与偏好，提升AI助手的交互适配度与服务精准度。</p>
+<div class="doc-image"><img src="docx_images/image35.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+<h4>3.7.1个人资料</h4>
+<p>位置：平台右上角设置→控制台→个人画像</p>
+<p class="list-item">2.功能：平台支持用户查看、编辑个人基础信息与画像，保障账号使用规范。</p>
+<p class="list-item">3.逻辑：用户可手动修改系统自动生成的画像，系统无法对人工修改的画像进行修改。</p>
+<h4>3.7.2 画像生成与使用</h4>
+<p>系统根据用户日常操作、对话习惯、常用功能与技能自动生成用户画像，用于：</p>
+<p class="list-item">（1）优化AI助手理解能力；</p>
+<p class="list-item">（2）智能推荐常用技能；</p>
+<p class="list-item">（3）提升交互与执行效率。</p>
+<h3 id="sec_通知管理">3.8通知管理</h3>
+<p>在通知页面可执行操作：查看系统通知、单条/批量标记已读、删除通知。</p>
+<div class="doc-image"><img src="docx_images/image36.png" alt="" loading="lazy" style="max-width:100%;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" /></div>
+</section>
+<section class="section-card" id="常见问题">
+<h2><span class="num">§</span>常见问题</h2>
+<div class="faq-item"><div class="faq-question"><span class="q-icon">Q1</span> AI回复速度很慢怎么办？</div><div class="faq-answer">
+<p>1）复杂问题需要更长的处理时间，请耐心等待；2）如果长时间无响应，可以刷新页面重试；3）检查网络连接是否正常。</p>
+</div></div>
+<div class="faq-item"><div class="faq-question"><span class="q-icon">Q2</span> 代码执行失败怎么办？</div><div class="faq-answer">
+<p>1）检查命令是否正确确认所需依赖是否已安装；2）查看错误信息，根据提示修正。</p>
+</div></div>
+<div class="faq-item"><div class="faq-question"><span class="q-icon">Q3</span> 上传文件失败怎么办？</div><div class="faq-answer">
+<p>1）检查文件大小是否超出限制；2）确认文件格式是否支持；3）尝试重新上传。</p>
+</div></div>
+<div class="faq-item"><div class="faq-question"><span class="q-icon">Q4</span> 忘记密码怎么办？</div><div class="faq-answer">
+<p>请联系系统管理员重置密码。</p>
+</div></div>
+</section>
+    </div>
+
+  
+
+</div><!-- /app-container -->
+
+<!-- Active sidebar item tracking -->
+<script>
+// Highlight active sidebar item based on scroll position
+const sidebarLinks = document.querySelectorAll('.sidebar-item');
+const mainContent = document.getElementById('mainContent');
+// Collect all elements with IDs that are linked from sidebar
+const sidebarHrefs = Array.from(sidebarLinks).map(l => l.getAttribute('href').replace('#', ''));
+const allTargets = sidebarHrefs.map(id => document.getElementById(id)).filter(Boolean);
+
+function updateActiveLink() {
+  let current = '';
+  const scrollTop = mainContent.scrollTop || window.scrollY;
+  allTargets.forEach(el => {
+    if (el.offsetTop - 80 <= scrollTop) {
+      current = el.getAttribute('id');
+    }
+  });
+  sidebarLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+
+if (mainContent) {
+  mainContent.addEventListener('scroll', updateActiveLink);
+}
+
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    q.parentElement.classList.toggle('open');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
